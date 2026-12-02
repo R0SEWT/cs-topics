@@ -1,6 +1,6 @@
 ---
 lang: es
-pagetitle: "Informe técnico del Equipo X"
+pagetitle: "Informe técnico del Grupo X"
 format:
   typst:
     papersize: a4
@@ -16,9 +16,9 @@ format:
 ```{=typst}
 #import "diagramas/secuencia.typ": secuencia, arquitectura
 #align(center)[
-  #text(size: 15pt, weight: "bold")[Informe técnico del Equipo X: facción «Permafrost»] \
+  #text(size: 15pt, weight: "bold")[Informe técnico del Grupo X: facción «Permafrost»] \
   #text(size: 10.5pt)[Trabajo Final · Tópicos en Ciencias de la Computación (UPC) · Simulación multiagente competitiva en Marte] \
-  #text(size: 10pt)[\[Integrante 1\] · \[Integrante 2\] · \[Integrante 3\] · \[Integrante 4\]]
+  #text(size: 10pt)[Jorge Rolando Garcia Roca (U202211490) · José Javier Villanueva Aramburu (U202311894) · Rody Sebastian Vilchez Marin (U202216562)]
 ]
 #let v = json("valores.json")
 #let t = v.t
@@ -58,7 +58,7 @@ Dónde está cada criterio de la rúbrica.
 
 # Entorno y metodología de medición
 
-El motor entregado (`simulador.py`) usa una grilla de 60 × 45, ticks lógicos de 0,12 s y tres tormentas de radio 5. **El enunciado habla de 100 unidades por equipo (60 rovers, 30 exploradores, 10 recargadores), pero el simulador entregado crea 50 (30, 15 y 5): todas las mediciones de este informe son con el simulador entregado, sin modificarlo.** Los rovers deciden cada dos ticks y los drones cada tick; la visión es un cuadrado de radio `#c.VISION_ROVER`{=typst} (rover), `#c.VISION_EXPL`{=typst} (explorador) y `#c.VISION_REC`{=typst} (recargador). Cada mensaje cuesta 0,5 % al emisor y 0,5 % al receptor, es decir, un punto de batería para el equipo.
+El motor entregado (`simulador.py`) usa una grilla de 60 × 45, ticks lógicos de 0,12 s y tres tormentas de radio 5. **El enunciado habla de 100 unidades por equipo (60 rovers, 30 exploradores, 10 recargadores), pero el simulador entregado crea 50 (30, 15 y 5), y el docente confirmó que la competencia usará esas 50: todas las mediciones de este informe son con el simulador entregado, sin modificarlo.** Los rovers deciden cada dos ticks y los drones cada tick; la visión es un cuadrado de radio `#c.VISION_ROVER`{=typst} (rover), `#c.VISION_EXPL`{=typst} (explorador) y `#c.VISION_REC`{=typst} (recargador). Cada mensaje cuesta 0,5 % al emisor y 0,5 % al receptor, es decir, un punto de batería para el equipo.
 
 Las partidas se corren sin ventana con `arena.py`, que importa el simulador tal cual, fija la semilla y registra, por equipo, el Ratio, el hielo depositado, la batería gastada por causa (pasos, pasos en tormenta, pulsos de tormenta y mensajes), los mensajes y los contadores internos del equipo. Se usan tres conjuntos de datos. (i) *Torneo*: `#t.partidas`{=typst} partidas, `#t.semillas`{=typst} semillas por cada una de las cuatro esquinas, contra tres copias del equipo base del curso. (ii) *Experimentos «con y sin»* (`experimentos.py`): `#x.n_variantes`{=typst} variantes × `#x.semillas`{=typst} semillas desde la esquina A; cada variante apaga o cambia una sola pieza y se compara, semilla a semilla, con el equipo completo (@tbl-exp, @fig-exp). (iii) *Latencia* (`latencia.py`): `#l.semillas`{=typst} partidas en un solo proceso. El arnés corta una partida a los 360 s simulados (3000 ticks) si el hielo no se agotó: ocurrió en `#t.cortadas`{=typst} de las `#t.partidas`{=typst} partidas del torneo y en `#x.cortadas`{=typst} de las `#x.partidas`{=typst} de los experimentos; en ellas el Ratio es el del momento del corte. La desviación del Ratio entre semillas va de `#x.sd_min`{=typst} a `#x.sd_max`{=typst} según la variante, así que una diferencia solo se trata como efecto si supera dos errores estándar de la diferencia pareada (asterisco en la @tbl-exp). Con ese criterio, las variantes con efecto sobre el Ratio son: `#eval(x.claros, mode: "markup")`{=typst}.
 
@@ -363,7 +363,7 @@ Torneo: Ratio de cada equipo en cada partida y desglose medio de la batería gas
 
 # Limitaciones
 
-Una primera versión, con pocos exploradores fijos y rovers a la espera de avisos, obtuvo un Ratio de `#v.ant.ratio`{=typst} desde la esquina A, con las mismas `#v.ant.n`{=typst} semillas, frente a `#x.completo.ratio`{=typst} de la entregada, pero no cumplía la patrulla por relevos ni la búsqueda activa (Sesión 1); sus datos están en `reports/v-anterior/`. Los rivales del torneo son tres copias del equipo base, no los equipos de otros grupos, y todas las pruebas, salvo la segunda medición de latencia, usan las 50 unidades por equipo del simulador entregado. El equipo deposita menos hielo que el equipo base (`#t.rec_n`{=typst} frente a `#t.rec_b`{=typst} u.) y en `#t.cortadas`{=typst} de las `#t.partidas`{=typst} partidas del torneo el hielo no se agotó en 360 s simulados; en una partida oficial, sin ese corte, el juego seguiría hasta agotar el hielo y el Ratio final sería otro. Las tormentas siguen costando el `#t.pcttorm_n`{=typst} % de la batería, casi todo en pulsos de exposición (`#t.pulso_n`{=typst} puntos por partida, frente a `#t.pasotorm_n`{=typst} en pasos dentro de tormenta). Otros límites del código: un rover sin carga no vuelve a la base durante los últimos 30 s, sino que espera donde está; y las subastas solo alcanzan a candidatos que el iniciador tiene a la vista.
+Una primera versión, con pocos exploradores fijos y rovers a la espera de avisos, obtuvo un Ratio de `#v.ant.ratio`{=typst} desde la esquina A, con las mismas `#v.ant.n`{=typst} semillas, frente a `#x.completo.ratio`{=typst} de la entregada, pero no cumplía la patrulla por relevos ni la búsqueda activa (Sesión 1); sus datos están en `reports/v-anterior/`. Los rivales del torneo son tres copias del equipo base, no los equipos de otros grupos, y todas las pruebas, salvo la segunda medición de latencia, usan las 50 unidades por equipo del simulador entregado, las mismas de la competencia. El equipo deposita menos hielo que el equipo base (`#t.rec_n`{=typst} frente a `#t.rec_b`{=typst} u.) y en `#t.cortadas`{=typst} de las `#t.partidas`{=typst} partidas del torneo el hielo no se agotó en 360 s simulados; en una partida oficial, sin ese corte, el juego seguiría hasta agotar el hielo y el Ratio final sería otro. Las tormentas siguen costando el `#t.pcttorm_n`{=typst} % de la batería, casi todo en pulsos de exposición (`#t.pulso_n`{=typst} puntos por partida, frente a `#t.pasotorm_n`{=typst} en pasos dentro de tormenta). Otros límites del código: un rover sin carga no vuelve a la base durante los últimos 30 s, sino que espera donde está; y las subastas solo alcanzan a candidatos que el iniciador tiene a la vista.
 
 # Conclusiones
 
@@ -372,5 +372,3 @@ Con evidencia a favor: de las piezas probadas, los filtros de reporte son la que
 # Referencias
 
 [1] R. G. Smith (1980). The Contract Net Protocol: high-level communication and control in a distributed problem solver. *IEEE Transactions on Computers*, C-29(12). [2] FIPA (2002). *FIPA ACL Message Structure Specification*, SC00061. [3] FIPA (2002). *FIPA Contract Net Interaction Protocol Specification*, SC00029. [4] A. H. Copeland (1951). A reasonable social welfare function. *Seminar on Applications of Mathematics to the Social Sciences*, University of Michigan. [5] N. de Condorcet (1785). *Essai sur l'application de l'analyse à la probabilité des décisions rendues à la pluralité des voix*. [6] M. Wooldridge (2009). *An Introduction to MultiAgent Systems*, 2.ª ed., Wiley.
-
-**Uso de herramientas de IA generativa.** En este trabajo se utilizó un asistente de IA generativa como apoyo en la implementación del código, en la ejecución y el análisis de los experimentos, en la redacción de este informe y en su revisión editorial. El equipo revisó y validó el contenido.

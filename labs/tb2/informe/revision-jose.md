@@ -37,7 +37,17 @@ contra el texto y los datos actuales.
 - Todas las interpolaciones nuevas existen en `valores.json`.
 - **Sin renderizar:** Quarto no está instalado en esta máquina. Falta `quarto render informe.qmd --to typst` y comprobar que el PDF siga en 12 páginas o menos. El texto neto añadido es de unas 4 líneas, porque la 28 suprime una frase.
 
+## Respuestas del docente (aplicadas)
+
+- **Letra:** no se asignaron letras (son 7 equipos en el salón). El encabezado dice «Grupo X» y lleva
+  los tres integrantes con su código (líneas 3, 19 y 21, del rango de Jorge). Los archivos conservan
+  el formato del enunciado con X: `equipoX.py`, `Informe_EquipoX.pdf` y `Proyecto_EquipoX.zip`
+  (`./empaquetar.sh X`).
+- **Unidades:** la competencia usa las 50 por equipo del simulador. Se dice en la metodología (línea 61,
+  del rango de Jorge) y en Limitaciones.
+- **Votación:** queda como está.
+- **Nota de uso de IA:** suprimida a pedido del docente (propuesta 19, descartada).
+
 ## Pendiente
 
 - **Rody:** confirmar que el torneo se corrió con otros procesos en la máquina (propuesta 1).
-- **Profesor:** la nota de uso de IA (propuesta 19), la letra del equipo y lo de las 50 o 100 unidades.
